@@ -63,6 +63,15 @@ The command markdown and the list above are generated from
 `commands.scout.json`; update that file and run
 `node scripts/generate-commands.mjs --write` from the repository root.
 
+## Show & Work Viewer
+
+Claude Code sessions can publish visual or architectural work to Scout's unified Show surface via `scout show <path...>` (or MCP `show` when Scout MCP is installed):
+
+- **Architecture diagrams (`*.arc.json`)**: set `nodeData.<id>.source.path` (or `source.files`) for automatic `N Δ` changed-file badges and click-to-slice code diffs.
+- **Before / After wipe**: save paired captures as `<stem>-before.png` / `<stem>-after.png` (or `before.png` / `after.png`, `<stem>-1.png` / `<stem>-2.png`).
+- **Canvas & curation**: save `*.html` studies, images, recordings, PDFs, or Markdown files in the worktree; curate focus/hides via untracked `.openscout/view.json` and append Show-specific narrative notes via `POST http://127.0.0.1:43120/api/view/note`.
+- **Live agent guide**: `GET http://127.0.0.1:43120/show/agent.md` (or `/api/view/guide`). Never show secrets, `.env` files, private keys, or raw harness transcripts.
+
 ## Status
 
 This is an experimental local developer package. Claude Code Channels are in research preview, and custom channels require development-channel loading unless the plugin is on an approved allowlist or an organization allowlist.
