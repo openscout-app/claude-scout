@@ -44,6 +44,7 @@ The plugin currently exposes:
 - `/scout:up` - start or revive a Scout agent
 - `/scout:ps` - show Scout-launched agent process/session state
 - `/scout:open` - open the Scout web UI
+- `/scout:show` - publish files, screenshots, diagrams, or a brief folder to a Scout Show URL
 <!-- scout-commands:end -->
 
 The commands are thin wrappers around the Scout CLI. They preserve Scout's
