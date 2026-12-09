@@ -3,10 +3,10 @@
   "commands": [
     {
       "name": "setup",
-      "description": "Set up or refresh the local Scout installation used by Claude Code",
-      "argumentHint": "[scout setup args]",
-      "usageSuffix": "[scout setup args]",
-      "readmeSummary": "run `scout setup`",
+      "description": "Set up or refresh Scout for Claude Code (skills, MCP, statusline, hooks)",
+      "argumentHint": "[claude | scout setup args]",
+      "usageSuffix": "[claude | scout setup args]",
+      "readmeSummary": "run `scout setup` (pass `claude` for Claude-specific setup)",
       "scoutArgs": ["setup"],
       "postInstructions": [
         "Present the command output as-is. Preserve any follow-up commands exactly."
@@ -185,6 +185,39 @@
       "postInstructions": [
         "Present the command output as-is. Preserve the clickable Scout Show URL and version exactly.",
         "Never show credentials, tokens, keys, `.env` files, or raw harness transcripts."
+      ]
+    },
+    {
+      "name": "wait",
+      "description": "Wait for an in-flight Scout ask or invocation to complete",
+      "argumentHint": "<flight-id> [--timeout <seconds>]",
+      "usageSuffix": "<flight-id> [--timeout <seconds>]",
+      "readmeSummary": "wait for a Scout flight or invocation to finish",
+      "scoutArgs": ["wait"],
+      "postInstructions": [
+        "Present the command output as-is. Preserve flight ids, states, and returned replies verbatim."
+      ]
+    },
+    {
+      "name": "radar",
+      "description": "Show live sessions across this machine and connected Scout mesh hosts",
+      "argumentHint": "[--active] [scout radar args]",
+      "usageSuffix": "[--active] [scout radar args]",
+      "readmeSummary": "show live sessions across local and mesh hosts",
+      "scoutArgs": ["radar"],
+      "postInstructions": [
+        "Present the command output as-is. Preserve session ids, hosts, and agent handles."
+      ]
+    },
+    {
+      "name": "here",
+      "description": "Pin or inspect this Claude Code session's presence on Scout's desktop radar",
+      "argumentHint": "[scout here args]",
+      "usageSuffix": "[scout here args]",
+      "readmeSummary": "pin this Claude Code session to Scout's radar",
+      "scoutArgs": ["here"],
+      "postInstructions": [
+        "Present the command output as-is."
       ]
     }
   ]

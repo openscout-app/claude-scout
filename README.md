@@ -91,9 +91,13 @@ not guess generic names such as `claude.main`.
 
 The plugin is named `scout`, so its commands appear as `/scout:*`.
 
-- **Slash commands** for precise actions such as `/scout:ask`, `/scout:tell`,
-  `/scout:up`, and `/scout:status`.
-- **A Claude Code channel** that launches the `scout channel` MCP server for
+- **Scout MCP tools (`scout`)** launching `scout mcp` so Claude can ask agents,
+  wait on flights, inspect radar, publish to Show, and drive Scout Computer.
+- **Bundled skills** (`scout`, `scout-computer`, and `scout-skills`) so Claude
+  picks up Scout conventions automatically upon plugin install.
+- **Slash commands** for precise actions such as `/scout:ask`, `/scout:wait`,
+  `/scout:radar`, `/scout:show`, `/scout:up`, and `/scout:status`.
+- **A Claude Code channel (`scout-channel`)** that launches `scout channel` for
   ambient broker push, mentions, group updates, and replies.
 
 See the [plugin README](plugins/claude-scout/README.md) for the full command

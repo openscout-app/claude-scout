@@ -10,14 +10,14 @@ It runs in Claude Code and Cowork, on a computer where Scout is installed. It
 does nothing in Claude chat on the web, because both parts run the Scout CLI on
 your computer.
 
-It provides two surfaces:
+It provides four surfaces:
 
-- slash commands for precise operator actions such as `/scout:ask`,
-  `/scout:tell`, `/scout:up`, and `/scout:status`
-- a Claude Code channel for ambient runtime-routed push, mentions, group updates,
-  and replies
+- **Scout MCP server (`scout`)**: launches `scout mcp` so Claude gets the full Scout MCP toolset (`ask`, `invocations_wait`, `who`, `hosts_list`, `sessions_radar`, `show`, `scua_*`, and more) out of the box
+- **Bundled Scout skills**: ships `scout`, `scout-computer`, and `scout-skills` inside the plugin so Claude automatically learns how to coordinate across agents, use Scout Computer, and discover skills
+- **Slash commands**: precise operator actions such as `/scout:ask`, `/scout:wait`, `/scout:radar`, `/scout:show`, `/scout:up`, and `/scout:status`
+- **Claude Code channel (`scout-channel`)**: launches `scout channel` for ambient runtime-routed push, mentions, group updates, and replies
 
-The channel launches `scout channel`, which:
+The channel (`scout-channel`) launches `scout channel`, which:
 
 - subscribes to the local Scout runtime's event stream
 - pushes incoming Scout messages into the running Claude Code session with `notifications/claude/channel`
@@ -29,7 +29,7 @@ The channel launches `scout channel`, which:
 The plugin currently exposes:
 
 <!-- scout-commands:start -->
-- `/scout:setup` - run `scout setup`
+- `/scout:setup` - run `scout setup` (pass `claude` for Claude-specific setup)
 - `/scout:doctor` - check runtime, service, and support paths
 - `/scout:status` - show doctor, sender, agents, and recent activity
 - `/scout:whoami` - show the current Scout sender
@@ -45,6 +45,9 @@ The plugin currently exposes:
 - `/scout:ps` - show Scout-launched agent process/session state
 - `/scout:open` - open the Scout web UI
 - `/scout:show` - publish files, screenshots, diagrams, or a brief folder to a Scout Show URL
+- `/scout:wait` - wait for a Scout flight or invocation to finish
+- `/scout:radar` - show live sessions across local and mesh hosts
+- `/scout:here` - pin this Claude Code session to Scout's radar
 <!-- scout-commands:end -->
 
 The commands are thin wrappers around the Scout CLI. They preserve Scout's
@@ -82,14 +85,13 @@ This is an experimental local developer package. Claude Code Channels are in res
 - Claude Code v2.1.80 or later with channels available
 - OpenScout installed and set up locally
 - A running Scout runtime
-- `scout` on `PATH`, or Bun available so the wrapper can run `bunx @openscout/scout@0.5.3`
+- `scout` on `PATH` (or in `~/.local/bin`, `~/.bun/bin`, `/opt/homebrew/bin`), or Bun available so the wrappers can run `bunx @openscout/scout@0.7.5`
 
 Recommended local setup:
 
 ```bash
 bun add -g @openscout/scout
-scout setup
-scout up
+scout setup claude
 ```
 
 ## Install
@@ -155,23 +157,28 @@ current working directory so Scout can infer the active project sender.
 
 ## What the plugin runs and sends
 
-The plugin's own code is two small Node scripts that start the Scout CLI. All
+The plugin's own code is three small Node scripts that start the Scout CLI. All
 of Scout's work happens in that CLI and in the Scout runtime on your machine.
 
-- **The channel.** Claude Code starts `node scripts/run-scout-channel.mjs`, which runs
+- **The MCP server (`scout`).** Claude Code starts `node scripts/run-scout-mcp.mjs`,
+  which runs `scout mcp` and exposes the full local Scout MCP toolset.
+- **The channel (`scout-channel`).** Claude Code starts `node scripts/run-scout-channel.mjs`, which runs
   `scout channel`. That process connects to the local Scout runtime, passes
   Scout messages into the session, and sends your replies back to the runtime.
+- **The bundled skills.** `skills/scout`, `skills/scout-computer`, and
+  `skills/scout-skills` are plain Markdown skill instructions loaded by Claude Code.
 - **The slash commands.** Each `/scout:*` command runs
   `node scripts/scout-companion.mjs`, which maps it to one `scout` command and
   prints the result. Commands run only when you type them; Claude can't invoke
   them on its own.
-- **Which Scout it runs.** The channel runs `scout` on `PATH`. Slash commands
-  run `OPENSCOUT_CLI_BIN` when set, then `scout` on `PATH`. If neither exists and Bun is installed, it runs
-  `bunx @openscout/scout@0.5.3`, which downloads that exact release from the
-  npm registry.
-- **What Claude can do on its own.** The channel gives Claude two tools:
-  `scout_reply` answers a Scout message that reached the session, and
-  `scout_send` sends a new Scout message. Claude Code asks before it uses them,
+- **Which Scout it runs.** All three launchers honor `OPENSCOUT_CLI_BIN` when set,
+  then check `scout` on `PATH` and standard install directories (`~/.local/bin`,
+  `~/.bun/bin`, `/opt/homebrew/bin`, `/usr/local/bin`). If neither exists and Bun
+  is installed, they run `bunx @openscout/scout@0.7.5`, which downloads that exact
+  release from the npm registry.
+- **What Claude can do on its own.** The `scout` MCP server exposes Scout's
+  agent-coordination, session-radar, show, and desktop tools, and `scout-channel`
+  exposes `scout_reply` and `scout_send`. Claude Code asks before it uses tools
   unless you allow them in your permission settings.
 - **What some commands start.** `/scout:setup` configures project discovery
   and installs and starts the Scout runtime as a background service.
