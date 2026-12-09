@@ -1,6 +1,6 @@
 ---
-description: "Set up or refresh the local Scout installation used by Claude Code"
-argument-hint: "[scout setup args]"
+description: "Set up or refresh Scout for Claude Code (skills, MCP, statusline, hooks)"
+argument-hint: "[claude | scout setup args]"
 disable-model-invocation: true
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/scout-companion.mjs" setup:*)
 ---

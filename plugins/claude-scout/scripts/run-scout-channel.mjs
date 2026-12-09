@@ -7,12 +7,26 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 
-const SCOUT_PACKAGE = "@openscout/scout@0.5.3";
+/** The exact Scout release the bunx fallback runs. The plugin directory refuses an unpinned launcher. */
+const SCOUT_PACKAGE = "@openscout/scout@0.7.5";
 const isWindows = os.platform() === "win32";
 
+function candidateDirs() {
+  const home = os.homedir();
+  const extra = isWindows
+    ? [path.join(home, ".bun", "bin"), path.join(home, ".local", "bin")]
+    : [
+        path.join(home, ".local", "bin"),
+        path.join(home, ".bun", "bin"),
+        "/opt/homebrew/bin",
+        "/usr/local/bin",
+      ];
+  const fromPath = (process.env.PATH ?? "").split(path.delimiter).filter(Boolean);
+  return [...new Set([...fromPath, ...extra])];
+}
+
 function findOnPath(binary) {
-  for (const entry of (process.env.PATH ?? "").split(path.delimiter)) {
-    if (!entry) continue;
+  for (const entry of candidateDirs()) {
     const candidate = path.join(entry, binary);
     try {
       fs.accessSync(candidate, fs.constants.X_OK);
@@ -25,6 +39,9 @@ function findOnPath(binary) {
 }
 
 function resolveLauncher() {
+  const explicit = process.env.OPENSCOUT_CLI_BIN?.trim();
+  if (explicit) return { command: explicit, args: ["channel"] };
+
   const scout = findOnPath(isWindows ? "scout.cmd" : "scout");
   if (scout) return { command: scout, args: ["channel"] };
 

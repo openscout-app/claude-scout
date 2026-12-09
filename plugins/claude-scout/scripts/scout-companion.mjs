@@ -8,7 +8,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 /** The exact Scout release the bunx fallback runs. The plugin directory refuses an unpinned launcher. */
-const SCOUT_PACKAGE = "@openscout/scout@0.5.3";
+const SCOUT_PACKAGE = "@openscout/scout@0.7.5";
 
 const PLUGIN_ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const COMMAND_SPEC_PATH = path.join(PLUGIN_ROOT, "commands.scout.json");
@@ -111,10 +111,23 @@ function isExecutable(filePath) {
   }
 }
 
+function candidateDirs() {
+  const home = os.homedir();
+  const isWindows = os.platform() === "win32";
+  const extra = isWindows
+    ? [path.join(home, ".bun", "bin"), path.join(home, ".local", "bin")]
+    : [
+        path.join(home, ".local", "bin"),
+        path.join(home, ".bun", "bin"),
+        "/opt/homebrew/bin",
+        "/usr/local/bin",
+      ];
+  const fromPath = (process.env.PATH ?? "").split(path.delimiter).filter(Boolean);
+  return [...new Set([...fromPath, ...extra])];
+}
+
 function findOnPath(binary) {
-  const pathValue = process.env.PATH ?? "";
-  for (const entry of pathValue.split(path.delimiter)) {
-    if (!entry) continue;
+  for (const entry of candidateDirs()) {
     const candidate = path.join(entry, binary);
     if (isExecutable(candidate)) {
       return candidate;

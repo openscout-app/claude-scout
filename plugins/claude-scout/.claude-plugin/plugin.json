@@ -1,7 +1,7 @@
 {
   "name": "scout",
-  "version": "0.1.2",
-  "description": "Scout integration for Claude Code. Adds /scout:* commands and a channel that pushes Scout messages from the local runtime into a running Claude session.",
+  "version": "0.2.0",
+  "description": "Scout integration for Claude Code. Wires Scout MCP tools, bundles the scout/scout-computer/scout-skills skills, adds /scout:* commands, and pushes broker-routed Scout messages into a running Claude session.",
   "author": {
     "name": "OpenScout"
   },
@@ -15,12 +15,13 @@
     "claude-code",
     "channel",
     "mcp",
+    "skills",
     "commands",
     "agents"
   ],
   "channels": [
     {
-      "server": "scout"
+      "server": "scout-channel"
     }
   ]
 }
