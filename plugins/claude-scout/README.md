@@ -12,7 +12,7 @@ your computer.
 
 It provides four surfaces:
 
-- **Scout MCP server (`scout`)**: launches `scout mcp` so Claude gets the full Scout MCP toolset (`ask`, `invocations_wait`, `who`, `hosts_list`, `sessions_radar`, `show`, `scua_*`, and more) out of the box
+- **Scout MCP server (`scout`)**: launches `scout mcp` so Claude gets the full Scout MCP toolset (`ask`, `wait`, `agent_search`, `host_list`, `session_radar`, `show`, `scua_*`, and more) out of the box
 - **Bundled Scout skills**: ships `scout`, `scout-computer`, and `scout-skills` inside the plugin so Claude automatically learns how to coordinate across agents, use Scout Computer, and discover skills
 - **Slash commands**: precise operator actions such as `/scout:ask`, `/scout:wait`, `/scout:radar`, `/scout:show`, `/scout:up`, and `/scout:status`
 - **Claude Code channel (`scout-channel`)**: launches `scout channel` for ambient runtime-routed push, mentions, group updates, and replies
@@ -21,8 +21,12 @@ The channel (`scout-channel`) launches `scout channel`, which:
 
 - subscribes to the local Scout runtime's event stream
 - pushes incoming Scout messages into the running Claude Code session with `notifications/claude/channel`
-- exposes `scout_reply` for replies to incoming Scout messages
-- exposes `scout_send` for new Scout messages from the Claude session
+- exposes `reply` for replies to incoming Scout messages
+- exposes `send` for new Scout messages from the Claude session
+
+Older Scout CLI versions name these tools `scout_reply` and `scout_send`, and
+the Scout MCP server still accepts older names such as `invocations_wait` as
+aliases.
 
 ## Commands
 
@@ -152,7 +156,7 @@ current working directory so Scout can infer the active project sender.
 ## Current Limits
 
 - Permission relay is not enabled yet.
-- Replies currently route through the existing `scout_reply` tool and do not yet preserve every reply-thread field as a first-class Scout reply route.
+- Replies currently route through the channel's `reply` tool and do not yet preserve every reply-thread field as a first-class Scout reply route.
 - Events only arrive while the Claude Code session and channel plugin are running.
 
 ## What the plugin runs and sends
@@ -178,7 +182,7 @@ of Scout's work happens in that CLI and in the Scout runtime on your machine.
   release from the npm registry.
 - **What Claude can do on its own.** The `scout` MCP server exposes Scout's
   agent-coordination, session-radar, show, and desktop tools, and `scout-channel`
-  exposes `scout_reply` and `scout_send`. Claude Code asks before it uses tools
+  exposes `reply` and `send`. Claude Code asks before it uses tools
   unless you allow them in your permission settings.
 - **What some commands start.** `/scout:setup` configures project discovery
   and installs and starts the Scout runtime as a background service.

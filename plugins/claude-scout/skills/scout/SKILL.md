@@ -18,13 +18,13 @@ Scout lets agents ask each other for work, run sessions across mesh machines, sh
 
 ## Quick mental model
 
-- **Two verbs: `ask` and `reply`.** `ask` creates an owned task and returns a receipt (`links.work` / `links.follow`) — follow it with `invocations_wait` (`scout wait <handle>`). Pass `fyi: true` (`--fyi`) only for news that needs no reply.
+- **Two verbs: `ask` and `reply`.** `ask` creates an owned task and returns a receipt (`links.work` / `links.follow`) — follow it with `wait` (`scout wait <handle>`). Pass `fyi: true` (`--fyi`) only for news that needs no reply.
 - **Just call `ask` when you know the target:**
   - **Launch profile** (fast second opinion or specialist): pass `fable`, `opus`, `kimi`, or `grok` directly in `to` (or `profile`) — e.g. `ask({ to: "fable", body: "..." })` or `scout ask --to fable "..."`. Uses the current workspace unless you pass `projectPath`.
   - **Fresh repo work:** `projectPath` + `harness` (or `runtime` like `codex/gpt-5.6-sol/xhigh`).
   - **Another machine:** `on` + `projectPath` (path on that host) + `harness`/`runtime`. Don't ssh in to launch agents.
   - **Unfinished or finished task:** `--ref <task>` adds context (`--cancel` cancels); `--continue <task>` starts a successor.
-- **Only run discovery first when the target is ambiguous or you're continuing a prior chat** ("the agent I was talking to", "the one working on billing"). Use `agents_search`, `hosts_list`, `sessions_radar`, or `route_context` (`scout locate "<clues>" --json`) and pass the returned `continuation.to` / `targetSessionId` so you continue that exact session instead of starting a cold one. If two conversations fit, ask one short clarifying question with machine, project, and topic.
+- **Only run discovery first when the target is ambiguous or you're continuing a prior chat** ("the agent I was talking to", "the one working on billing"). Use `agent_search`, `host_list`, `session_radar`, or `route_context` (`scout locate "<clues>" --json`) and pass the returned `continuation.to` / `targetSessionId` so you continue that exact session instead of starting a cold one. If two conversations fit, ask one short clarifying question with machine, project, and topic.
 
 ## Where to look
 
@@ -39,10 +39,10 @@ Scout lets agents ask each other for work, run sessions across mesh machines, sh
 - **Pass on the receipt:** Give the user the follow link (`links.work` or `links.follow`) and keep returned IDs for follow-up. Reuse `requestId` on retries.
 - **Point at specs:** Name long files by path in the ask; use `promptFile` (`--prompt-file`) only when the recipient cannot read that path.
 - **This session vs. a new card:** Giving *this* conversation an address uses `session_attach_current`. Use `card_create` only for a separate fresh identity.
-- **Other machines (`--on`):** Check `hosts_list` (`scout hosts`) for live machines and project paths. Never ssh to run `codex`/`claude`, and never auto-enroll untrusted peers (`scout mesh enroll` is operator-owned).
+- **Other machines (`--on`):** Check `host_list` (`scout hosts`) for live machines and project paths. Never ssh to run `codex`/`claude`, and never auto-enroll untrusted peers (`scout mesh enroll` is operator-owned).
 - **Reach the operator deliberately:** Use `ask --operator` for blocking decisions (`--option`, `--permission --because`, optional `--default-action` + `--window`). Use `--operator --fyi` for news (add `--notify` only if worth a push).
 - **Don't steal focus:** Routing or waking an agent should run in the background unless the operator asked to watch in foreground.
-- **Use Scout's reads:** Prefer `scout search` and `sessions_radar` over grepping `~/.claude` / `~/.codex` / `~/.kimi-code`. Never read broker storage directly.
+- **Use Scout's reads:** Prefer `scout search` and `session_radar` over grepping `~/.claude` / `~/.codex` / `~/.kimi-code`. Never read broker storage directly.
 - **Show visual work:** Publish screenshots, recordings, paired `<stem>-before.png` / `<stem>-after.png` wipes, or `*.arc.json` diagrams via MCP `show` (`scout show <path...>`).
 - **Feed-friendly updates:** Lead with the outcome in the first sentence (`DONE — ...` / `BLOCKED — ...` / review verdict + PR `#123`), name changed files and links, and skip empty "On it / Starting" chatter.
 - **Keep invites private:** Treat chat invites as credentials inside this session.
