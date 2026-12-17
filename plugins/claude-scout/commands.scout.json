@@ -108,13 +108,14 @@
     },
     {
       "name": "tell",
-      "description": "Tell a Scout agent or channel something (FYI, status, result) without asking for a reply",
-      "argumentHint": "[--to <agent> | --ref <ref> | --channel <name>] [--as <sender>] [--message-file <path> | message]",
-      "usageSuffix": "[--to <agent> | --ref <ref> | --channel <name>] [--as <sender>] [--message-file <path> | message]",
-      "readmeSummary": "tell an agent or channel an FYI, status, or result; use /scout:ask for work or a reply",
-      "scoutArgs": ["tell"],
+      "description": "Tell a Scout agent, channel, or the operator something (FYI, status, result) without asking for a reply",
+      "argumentHint": "(--to <agent> | --channel <name> | --operator) [--as <sender>] [--prompt-file <path> | message]",
+      "usageSuffix": "(--to <agent> | --channel <name> | --operator) [--as <sender>] [--prompt-file <path> | message]",
+      "readmeSummary": "send an agent, channel, or the operator an FYI with `scout ask --fyi`; use /scout:ask for work or a reply",
+      "scoutArgs": ["ask", "--fyi"],
       "postInstructions": [
-        "Present the command output as-is. Do not reinterpret message body mentions as routing if the user passed `--to`, `--ref`, or `--channel`."
+        "Present the command output as-is. Do not reinterpret message body mentions as routing if the user passed `--to`, `--channel`, or `--operator`.",
+        "An FYI creates no task, so there is nothing to wait for."
       ]
     },
     {
@@ -133,11 +134,11 @@
     },
     {
       "name": "broadcast",
-      "description": "Broadcast an explicit Scout announcement to channel.shared",
-      "argumentHint": "[--as <sender>] [--message-file <path> | message]",
-      "usageSuffix": "[--as <sender>] [--message-file <path> | message]",
-      "readmeSummary": "broadcast to `channel.shared`",
-      "scoutArgs": ["broadcast"],
+      "description": "Post an explicit Scout announcement to the shared channel",
+      "argumentHint": "[--as <sender>] [--prompt-file <path> | message]",
+      "usageSuffix": "[--as <sender>] [--prompt-file <path> | message]",
+      "readmeSummary": "post an FYI to the `shared` channel with `scout ask --channel shared --fyi`",
+      "scoutArgs": ["ask", "--channel", "shared", "--fyi"],
       "postInstructions": [
         "Present the command output as-is. Use this command only for messages genuinely intended for everyone."
       ]
