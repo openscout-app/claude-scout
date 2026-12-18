@@ -1,6 +1,6 @@
 ---
-description: "Tell a Scout agent or channel something (FYI, status, result) without asking for a reply"
-argument-hint: "[--to <agent> | --ref <ref> | --channel <name>] [--as <sender>] [--message-file <path> | message]"
+description: "Tell a Scout agent, channel, or the operator something (FYI, status, result) without asking for a reply"
+argument-hint: "(--to <agent> | --channel <name> | --operator) [--as <sender>] [--prompt-file <path> | message]"
 disable-model-invocation: true
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/scout-companion.mjs" tell:*)
 ---
@@ -9,4 +9,5 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/scout-companion.mjs" tel
 
 !`node "${CLAUDE_PLUGIN_ROOT}/scripts/scout-companion.mjs" tell "$ARGUMENTS"`
 
-Present the command output as-is. Do not reinterpret message body mentions as routing if the user passed `--to`, `--ref`, or `--channel`.
+Present the command output as-is. Do not reinterpret message body mentions as routing if the user passed `--to`, `--channel`, or `--operator`.
+An FYI creates no task, so there is nothing to wait for.

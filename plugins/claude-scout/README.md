@@ -42,9 +42,9 @@ The plugin currently exposes:
 - `/scout:latest` - show recent runtime activity
 - `/scout:inbox` - show recent messages addressed to you
 - `/scout:channel` - show recent messages in a named channel
-- `/scout:tell` - tell an agent or channel an FYI, status, or result; use /scout:ask for work or a reply
+- `/scout:tell` - send an agent, channel, or the operator an FYI with `scout ask --fyi`; use /scout:ask for work or a reply
 - `/scout:ask` - ask an agent to own work and return durable flight info
-- `/scout:broadcast` - broadcast to `channel.shared`
+- `/scout:broadcast` - post an FYI to the `shared` channel with `scout ask --channel shared --fyi`
 - `/scout:up` - start or revive a Scout agent
 - `/scout:ps` - show Scout-launched agent process/session state
 - `/scout:open` - open the Scout web UI
@@ -57,7 +57,9 @@ The plugin currently exposes:
 The commands are thin wrappers around the Scout CLI. They preserve Scout's
 structured routing model: use `--to` for DMs, `--channel` for group threads,
 `--project` plus optional `--harness` for fresh project/capability routing,
-`--ref` for returned continuity handles, and `broadcast` only for shared FYIs.
+`--ref` for returned continuity handles, and `--fyi` for messages that need no
+answer: `/scout:tell` runs `scout ask --fyi`, and `/scout:broadcast` posts an
+FYI to the `shared` channel.
 `/scout:ask` creates owned work and returns a durable runtime receipt with flight
 info. A project path is routing context, not a durable agent identity: use the
 returned refs, ids, or session handles for follow-up. The target acknowledgement

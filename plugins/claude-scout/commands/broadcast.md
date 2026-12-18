@@ -1,6 +1,6 @@
 ---
-description: "Broadcast an explicit Scout announcement to channel.shared"
-argument-hint: "[--as <sender>] [--message-file <path> | message]"
+description: "Post an explicit Scout announcement to the shared channel"
+argument-hint: "[--as <sender>] [--prompt-file <path> | message]"
 disable-model-invocation: true
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/scout-companion.mjs" broadcast:*)
 ---
