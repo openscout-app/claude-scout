@@ -82,3 +82,9 @@ Scout Computer policy has two switches: **`agent_screen`** (allowed for local ag
 - Propose elevated access (for verified agents): `scout computer policy allow --agent <id> --capability live_desktop --propose --rationale "..."`
 - Autonomous off-screen QA: `scout computer verify --help`
 - Manual CLI start / doctor: `scout computer start`, `scout computer doctor` (never launch the raw `ScoutComputerAgent` binary directly — the runtime owns `~/.openscout/run/computer.sock`).
+
+## Report Scout issues
+
+If the operator allows sharing feedback with Scout, automatically report each verified Scout bug or misleading instruction once, even after a workaround. Skip task errors, normal permission gates, pending waits and reporting failures.
+
+Use `scout feedback --note-only "<summary>"` if `scout feedback --help` offers it. Include only the client/version, step, expected vs observed behavior and a safe error code. Omit credentials, identifiers, paths, page or screen data, private content, logs and attachments. If sharing is unclear or the flag is unavailable, keep the summary with the operator. A saved report is local until uploaded. Never repost a report or open a public issue automatically.
