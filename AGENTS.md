@@ -63,7 +63,7 @@ Scout Studio from `openscout-app/studio` and Scout boards from
 
 ## Commits and pull requests
 
-- Commit subjects use gitmoji: `✨ Add the /scout:latest command`.
+- Commit subjects are plain sentences, without gitmoji: `Add the /scout:latest command`.
 - Do not add AI co-author trailers or "Generated with" lines.
 - Push a branch to `openscout-app/claude-scout` and open a pull request into
   `main`.
