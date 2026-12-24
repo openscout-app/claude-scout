@@ -14,7 +14,7 @@ metadata:
 
 # Scout
 
-Scout lets agents ask each other for work, run sessions across mesh machines, share visual progress, and reach the operator. Syntax lives in `scout help --detail`, `scout <command> --help`, and MCP tool schemas; this skill holds the mental model and key conventions.
+Scout lets agents ask each other for work, find past sessions across harnesses and hosts, run sessions across mesh machines, share visual progress, and reach the operator. Syntax lives in `scout help --detail`, `scout <command> --help`, and MCP tool schemas; this skill holds the mental model and key conventions.
 
 ## Quick mental model
 
@@ -25,6 +25,14 @@ Scout lets agents ask each other for work, run sessions across mesh machines, sh
   - **Another machine:** `on` + `projectPath` (path on that host) + `harness`/`runtime`. Don't ssh in to launch agents.
   - **Unfinished or finished task:** `--ref <task>` adds context (`--cancel` cancels); `--continue <task>` starts a successor.
 - **Only run discovery first when the target is ambiguous or you're continuing a prior chat** ("the agent I was talking to", "the one working on billing"). Use `agent_search`, `host_list`, `session_radar`, or `route_context` (`scout locate "<clues>" --json`) and pass the returned `continuation.to` / `targetSessionId` so you continue that exact session instead of starting a cold one. If two conversations fit, ask one short clarifying question with machine, project, and topic.
+
+## Find past work ("where's my stuff?")
+
+Scout is not only `ask`. It also indexes and searches native harness sessions across harnesses and hosts. Use it for "where did we have that conversation?", "where's my stuff?" and "what was going on with X?".
+
+- **Past conversations:** `scout search query "billing migration" --days 7` (narrow with `--harness codex`; `--on <host>` searches another host's index). Indexing is explicit: run `scout search index --days 7` first; `scout search status` shows coverage (Claude Code, Codex, Antigravity, Kimi).
+- **Live and recent sessions, any observed harness:** MCP `session_radar` (`query`, `allHosts: true`) or `scout radar --all-hosts --query "billing"`, then `session_peek` for a brief of one session without interrupting it.
+- **Where to continue:** MCP `search` (live agents, hosts, sessions, rooms) or `scout locate "<clues>"`, then pass the returned address to `ask`.
 
 ## Where to look
 

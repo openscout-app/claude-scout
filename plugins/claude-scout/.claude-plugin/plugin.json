@@ -1,7 +1,7 @@
 {
   "name": "scout",
   "version": "0.2.0",
-  "description": "Scout integration for Claude Code. Wires Scout MCP tools, bundles the scout/scout-computer/scout-skills skills, adds /scout:* commands, and pushes broker-routed Scout messages into a running Claude session.",
+  "description": "Scout integration for Claude Code. Wires Scout MCP tools for asking other agents and searching past sessions across harnesses and hosts, bundles the scout/scout-computer/scout-skills skills, adds /scout:* commands, and pushes broker-routed Scout messages into a running Claude session.",
   "author": {
     "name": "OpenScout"
   },
