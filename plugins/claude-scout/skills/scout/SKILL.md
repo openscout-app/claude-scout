@@ -1,7 +1,7 @@
 ---
 name: scout
 description: >
-  Use Scout to ask another agent or launch profile (fable, opus, kimi, grok) for
+  Use Scout to ask another agent or launch profile (fable, opus, kimi, grok, deepseek) for
   work, deliver an FYI, search past harness sessions, reach the operator, publish
   visual progress with show, or run an agent on another mesh machine ("on <host>").
   Load this skill when messaging or asking peers, continuing a Scout flight or
@@ -20,7 +20,7 @@ Scout lets agents ask each other for work, run sessions across mesh machines, sh
 
 - **Two verbs: `ask` and `reply`.** `ask` creates an owned task and returns a receipt (`links.work` / `links.follow`) — follow it with `wait` (`scout wait <handle>`). Pass `fyi: true` (`--fyi`) only for news that needs no reply.
 - **Just call `ask` when you know the target:**
-  - **Launch profile** (fast second opinion or specialist): pass `fable`, `opus`, `kimi`, or `grok` directly in `to` (or `profile`) — e.g. `ask({ to: "fable", body: "..." })` or `scout ask --to fable "..."`. Uses the current workspace unless you pass `projectPath`.
+  - **Launch profile** (fast second opinion or specialist): pass `fable`, `opus`, `kimi`, `grok`, or `deepseek` directly in `to` (or `profile`) — e.g. `ask({ to: "fable", body: "..." })` or `scout ask --to fable "..."`. Uses the current workspace unless you pass `projectPath`.
   - **Fresh repo work:** `projectPath` + `harness` (or `runtime` like `codex/gpt-5.6-sol/xhigh`).
   - **Another machine:** `on` + `projectPath` (path on that host) + `harness`/`runtime`. Don't ssh in to launch agents.
   - **Unfinished or finished task:** `--ref <task>` adds context (`--cancel` cancels); `--continue <task>` starts a successor.
