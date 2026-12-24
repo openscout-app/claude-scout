@@ -10,9 +10,11 @@ It runs in Claude Code and Cowork, on a computer where Scout is installed. It
 does nothing in Claude chat on the web, because both parts run the Scout CLI on
 your computer.
 
+Beyond cross-agent `ask`, Scout indexes and searches native harness sessions across harnesses and hosts: `scout search query "..."` for past conversations, `/scout:radar` (`session_radar`, then `session_peek`) for live and recent sessions, and `scout locate "<clues>"` for where to continue.
+
 It provides four surfaces:
 
-- **Scout MCP server (`scout`)**: launches `scout mcp` so Claude gets the full Scout MCP toolset (`ask`, `wait`, `agent_search`, `host_list`, `session_radar`, `show`, `scua_*`, and more) out of the box
+- **Scout MCP server (`scout`)**: launches `scout mcp` so Claude gets the full Scout MCP toolset (`ask`, `wait`, `agent_search`, `host_list`, `search`, `session_radar`, `session_peek`, `show`, `scua_*`, and more) out of the box
 - **Bundled Scout skills**: ships `scout`, `scout-computer`, and `scout-skills` inside the plugin so Claude automatically learns how to coordinate across agents, use Scout Computer, and discover skills
 - **Slash commands**: precise operator actions such as `/scout:ask`, `/scout:wait`, `/scout:radar`, `/scout:show`, `/scout:up`, and `/scout:status`
 - **Claude Code channel (`scout-channel`)**: launches `scout channel` for ambient runtime-routed push, mentions, group updates, and replies
