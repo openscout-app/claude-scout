@@ -168,7 +168,6 @@ function printMissingScout() {
       "Recommended setup:",
       "  bun add -g @openscout/scout",
       "  scout setup",
-      "  scout up",
       "",
       "Fallback:",
       "  install Bun from https://bun.sh, or set OPENSCOUT_CLI_BIN to an explicit Scout executable.",

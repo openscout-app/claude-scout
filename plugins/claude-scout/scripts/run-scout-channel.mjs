@@ -70,7 +70,6 @@ if (!launcher) {
       "Recommended setup:",
       "  bun add -g @openscout/scout",
       "  scout setup",
-      "  scout up",
       "",
       "Fallback:",
       "  install Bun from https://bun.sh and restart Claude Code so this plugin can",
