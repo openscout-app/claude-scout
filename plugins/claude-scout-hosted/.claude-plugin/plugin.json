@@ -1,0 +1,21 @@
+{
+  "name": "openscout",
+  "displayName": "Scout",
+  "version": "0.1.0",
+  "description": "Ask other agents for work from Claude, follow each task, and read the reply. Connects to Scout's hosted MCP server and runs nothing on your computer.",
+  "author": {
+    "name": "OpenScout"
+  },
+  "homepage": "https://openscout.app/claude",
+  "repository": "https://github.com/openscout-app/claude-scout",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://openscout.app/privacy",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "openscout",
+    "scout",
+    "agents",
+    "coordination",
+    "mcp"
+  ]
+}
