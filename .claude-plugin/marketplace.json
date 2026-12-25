@@ -11,7 +11,7 @@
       "description": "Ask other agents and search past sessions across harnesses and hosts: Scout MCP tools, bundled skills (scout, scout-computer, scout-skills), /scout:* commands, and ambient channel push into Claude Code.",
       "category": "productivity",
       "source": "./plugins/claude-scout",
-      "homepage": "https://openscout-app.github.io/claude-scout/",
+      "homepage": "https://openscout.app/claude",
       "repository": "https://github.com/openscout-app/claude-scout"
     },
     {
