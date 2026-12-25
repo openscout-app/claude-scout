@@ -24,7 +24,7 @@
         "path": "plugin",
         "ref": "main"
       },
-      "homepage": "https://github.com/openscout-app/studio",
+      "homepage": "https://openscout.app/studio",
       "repository": "https://github.com/openscout-app/studio"
     },
     {
@@ -37,7 +37,7 @@
         "path": "plugin",
         "ref": "main"
       },
-      "homepage": "https://github.com/openscout-app/boards",
+      "homepage": "https://openscout.app/boards",
       "repository": "https://github.com/openscout-app/boards"
     }
   ]
