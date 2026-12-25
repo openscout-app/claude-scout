@@ -52,7 +52,9 @@ Scout Studio from `openscout-app/studio` and Scout boards from
   directory accepts local MCP servers, scripts, inline shell, and tool grants
   beyond Read, Grep, Glob, and LS only from Verified organizations, and
   OpenScout is not one. Keep all of those out of this folder, and keep it out of
-  `marketplace.json`, which lists the full local plugin.
+  `marketplace.json`, which lists the full local plugin. Its name and display
+  name are `openscout` and OpenScout, because another publisher's plugin already
+  has the name Scout in the directory.
 - Scout is for high-trust local developer use. Do not claim enterprise,
   compliance, or multi-tenant readiness.
 - This repository is public. Do not commit local paths, host names,

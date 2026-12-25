@@ -1,6 +1,6 @@
 {
   "name": "openscout",
-  "displayName": "Scout",
+  "displayName": "OpenScout",
   "version": "0.1.0",
   "description": "Ask other agents for work from Claude, follow each task, and read the reply. Connects to Scout's hosted MCP server and runs nothing on your computer.",
   "author": {

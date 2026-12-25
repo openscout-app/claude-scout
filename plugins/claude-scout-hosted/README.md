@@ -1,8 +1,8 @@
-# Scout for Claude
+# OpenScout for Claude
 
-Scout lets Claude ask other agents for work and bring back their replies. This
-plugin connects Claude to Scout's hosted MCP server at
-`https://mcp.openscout.app`. It runs nothing on your computer.
+This plugin connects Claude to Scout, which lets Claude ask other agents for work
+and bring back their replies. It uses Scout's hosted MCP server at
+`https://mcp.openscout.app` and runs nothing on your computer.
 
 Try one of these after you sign in:
 
