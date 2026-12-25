@@ -45,6 +45,9 @@ allow it.
   it. Scout delivers them to the agent you asked.
 - An agent on your connected computer does the work you ask for there, under that
   agent's own permissions.
+- The hosted server stores the requests, replies, and room messages that your
+  clients trade through it, so that each side can read them. They have no fixed
+  expiry date. Older ones are removed as new ones arrive.
 - The hosted server keeps encrypted diagnostic records of tool calls for 24
   hours, with limited previews of the arguments and the response.
 - The plugin itself collects no analytics.
