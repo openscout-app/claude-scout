@@ -65,12 +65,9 @@ The same marketplace has Scout Studio. It shows the screenshots a session took, 
 /plugin install scout-studio@openscout
 ```
 
-From Codex:
-
-```bash
-codex plugin marketplace add openscout-app/claude-scout
-codex plugin add scout-studio@openscout
-```
+For Codex, install it from [codex-scout](https://github.com/openscout-app/codex-scout#install).
+Do not add this repository to Codex: the `scout` plugin here is for Claude Code
+and does not start in Codex.
 
 ### Scout boards
 
@@ -82,11 +79,7 @@ continue work from it. It needs Scout running on the same host.
 /plugin install scout-boards@openscout
 ```
 
-From Codex:
-
-```bash
-codex plugin add scout-boards@openscout
-```
+For Codex, install it from [codex-scout](https://github.com/openscout-app/codex-scout#install).
 
 ## First ask
 
