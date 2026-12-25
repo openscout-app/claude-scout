@@ -8,7 +8,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 
 /** The exact Scout release the bunx fallback runs. The plugin directory refuses an unpinned launcher. */
-const SCOUT_PACKAGE = "@openscout/scout@0.7.5";
+const SCOUT_PACKAGE = "@openscout/scout@0.11.3";
 
 const PLUGIN_ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const COMMAND_SPEC_PATH = path.join(PLUGIN_ROOT, "commands.scout.json");

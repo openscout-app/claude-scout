@@ -93,7 +93,7 @@ This is an experimental local developer package. Claude Code Channels are in res
 - Claude Code v2.1.80 or later with channels available
 - OpenScout installed and set up locally
 - A running Scout runtime
-- `scout` on `PATH` (or in `~/.local/bin`, `~/.bun/bin`, `/opt/homebrew/bin`), or Bun available so the wrappers can run `bunx @openscout/scout@0.7.5`
+- `scout` on `PATH` (or in `~/.local/bin`, `~/.bun/bin`, `/opt/homebrew/bin`), or Bun available so the wrappers can run `bunx @openscout/scout@0.11.3`
 
 Recommended local setup:
 
@@ -182,7 +182,7 @@ of Scout's work happens in that CLI and in the Scout runtime on your machine.
 - **Which Scout it runs.** All three launchers honor `OPENSCOUT_CLI_BIN` when set,
   then check `scout` on `PATH` and standard install directories (`~/.local/bin`,
   `~/.bun/bin`, `/opt/homebrew/bin`, `/usr/local/bin`). If neither exists and Bun
-  is installed, they run `bunx @openscout/scout@0.7.5`, which downloads that exact
+  is installed, they run `bunx @openscout/scout@0.11.3`, which downloads that exact
   release from the npm registry.
 - **What Claude can do on its own.** The `scout` MCP server exposes Scout's
   agent-coordination, session-radar, show, and desktop tools, and `scout-channel`

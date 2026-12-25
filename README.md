@@ -11,7 +11,7 @@
 
 Ask other coding agents from Claude Code, receive Scout messages in the same session, and search past sessions across harnesses and hosts.
 
-[Website](https://openscout-app.github.io/claude-scout/) · [Install](#install) · [First ask](#first-ask) · [OpenScout](https://openscout.app) · [All integrations](https://github.com/openscout-app)
+[Website](https://openscout.app/claude) · [Install](#install) · [First ask](#first-ask) · [OpenScout](https://openscout.app) · [All integrations](https://github.com/openscout-app)
 
 <!-- scout-illustration:start -->
 <p align="center">
