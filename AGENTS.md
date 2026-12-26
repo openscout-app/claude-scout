@@ -26,6 +26,7 @@ Scout Studio from `openscout-app/studio` and Scout boards from
 | `plugins/claude-scout/commands.scout.json` | The source for every slash command |
 | `plugins/claude-scout/commands/` | Command files, generated from the source |
 | `plugins/claude-scout/scripts/` | The command runner and the channel launcher, the only code users install |
+| `plugins/claude-scout-hosted/` | The `openscout` plugin for the Claude directory: the hosted MCP server and one skill |
 | `scripts/generate-commands.mjs` | The command generator. It stays outside the plugin folder, so the directory doesn't review a dev tool |
 | `docs/index.html` | The GitHub Pages site |
 
@@ -47,6 +48,13 @@ Scout Studio from `openscout-app/studio` and Scout boards from
   script that `.mcp.json` runs with `node`, which the directory holds for a
   reviewer instead. Do not move it back to a shell script. When none works,
   the launcher must print the setup commands.
+- `plugins/claude-scout-hosted/` is the plugin the Claude directory lists. The
+  directory accepts local MCP servers, scripts, inline shell, and tool grants
+  beyond Read, Grep, Glob, and LS only from Verified organizations, and
+  OpenScout is not one. Keep all of those out of this folder, and keep it out of
+  `marketplace.json`, which lists the full local plugin. Its name and display
+  name are `openscout` and OpenScout, because another publisher's plugin already
+  has the name Scout in the directory.
 - Scout is for high-trust local developer use. Do not claim enterprise,
   compliance, or multi-tenant readiness.
 - This repository is public. Do not commit local paths, host names,
